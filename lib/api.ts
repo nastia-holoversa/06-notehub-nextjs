@@ -34,15 +34,11 @@ const axiosInstance = axios.create({
 export async function fetchNotes(
   params?: FetchNotesParams
 ): Promise<FetchNotesResponse> {
-  const response = await axiosInstance.get<FetchNotesResponse>("/notes", {
-    params,
-  });
+  const response = await axiosInstance.get<FetchNotesResponse>("/notes", { params });
   return response.data;
 }
 
-export async function createNote(
-  data: CreateNoteData
-): Promise<Note> {
+export async function createNote(data: CreateNoteData): Promise<Note> {
   const response = await axiosInstance.post<Note>("/notes", data);
   return response.data;
 }
@@ -51,7 +47,8 @@ export async function deleteNote(id: string): Promise<Note> {
   const response = await axiosInstance.delete<Note>(`/notes/${id}`);
   return response.data;
 }
-export async function fetchNoteById(id: string) {
-  const response = await axiosInstance.get(`/notes/${id}`);
+
+export async function fetchNoteById(id: string): Promise<Note> {
+  const response = await axiosInstance.get<Note>(`/notes/${id}`);
   return response.data;
 }
